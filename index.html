@@ -1,0 +1,930 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Secure Bank - Full Featured Banking App with KYC and QR Scanner
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript">
+  </script>
+  <style>
+   body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-gray-50 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
+   <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+     <img alt="Bank logo with letter B in blue background" class="rounded-full" height="40" src="https://storage.googleapis.com/a1aa/image/b5968b64-c0ba-4bef-038b-f3b33a13eb35.jpg" width="40"/>
+     <h1 class="text-2xl font-semibold tracking-wide">
+      Secure Bank
+     </h1>
+    </div>
+    <nav class="hidden md:flex space-x-8 font-medium">
+     <a class="hover:text-gray-300 transition" href="#dashboard">
+      Dashboard
+     </a>
+     <a class="hover:text-gray-300 transition" href="#accounts">
+      Accounts
+     </a>
+     <a class="hover:text-gray-300 transition" href="#transfer">
+      Transfer
+     </a>
+     <a class="hover:text-gray-300 transition" href="#payments">
+      Payments
+     </a>
+     <a class="hover:text-gray-300 transition" href="#investments">
+      Investments
+     </a>
+     <a class="hover:text-gray-300 transition" href="#loans">
+      Loans
+     </a>
+     <a class="hover:text-gray-300 transition" href="#kyc">
+      <i class="fas fa-id-card mr-1"></i>KYC
+     </a>
+     <a class="hover:text-gray-300 transition" href="#qrscanner">
+      <i class="fas fa-qrcode mr-1"></i>QR Scanner
+     </a>
+     <a class="hover:text-gray-300 transition" href="#profile">
+      Profile
+     </a>
+     <a class="hover:text-gray-300 transition" href="#support">
+      Support
+     </a>
+    </nav>
+    <button aria-label="Toggle menu" class="md:hidden focus:outline-none focus:ring-2 focus:ring-white" id="mobile-menu-button">
+     <i class="fas fa-bars text-xl">
+     </i>
+    </button>
+   </div>
+   <!-- Mobile Menu -->
+   <nav class="hidden md:hidden bg-blue-800 text-white px-4 py-3 space-y-2" id="mobile-menu">
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#dashboard">
+     Dashboard
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#accounts">
+     Accounts
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#transfer">
+     Transfer
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#payments">
+     Payments
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#investments">
+     Investments
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#loans">
+     Loans
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#kyc">
+     <i class="fas fa-id-card mr-1"></i>KYC
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#qrscanner">
+     <i class="fas fa-qrcode mr-1"></i>QR Scanner
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#profile">
+     Profile
+    </a>
+    <a class="block hover:bg-blue-700 rounded px-2 py-1" href="#support">
+     Support
+    </a>
+   </nav>
+  </header>
+  <main class="flex-grow container mx-auto px-4 py-8 space-y-16">
+   <!-- Dashboard Section -->
+   <section class="mb-12" id="dashboard">
+    <h2 class="text-3xl font-semibold mb-6 text-gray-800">
+     Welcome back, shivam kumar
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+     <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4">
+      <div class="bg-blue-100 text-blue-700 p-3 rounded-full">
+       <i class="fas fa-wallet fa-2x">
+       </i>
+      </div>
+      <div>
+       <p class="text-gray-500">
+        Total Balance
+       </p>
+       <p class="text-2xl font-bold text-gray-900">
+        $12,450.75
+       </p>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4">
+      <div class="bg-green-100 text-green-700 p-3 rounded-full">
+       <i class="fas fa-exchange-alt fa-2x">
+       </i>
+      </div>
+      <div>
+       <p class="text-gray-500">
+        Last Transfer
+       </p>
+       <p class="text-2xl font-bold text-gray-900">
+        $1,200.00
+       </p>
+       <p class="text-sm text-gray-400">
+        to Jane Smith
+       </p>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4">
+      <div class="bg-yellow-100 text-yellow-700 p-3 rounded-full">
+       <i class="fas fa-bell fa-2x">
+       </i>
+      </div>
+      <div>
+       <p class="text-gray-500">
+        Notifications
+       </p>
+       <p class="text-2xl font-bold text-gray-900">
+        3 New
+       </p>
+      </div>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4">
+      <div class="bg-purple-100 text-purple-700 p-3 rounded-full">
+       <i class="fas fa-chart-line fa-2x">
+       </i>
+      </div>
+      <div>
+       <p class="text-gray-500">
+        Monthly Spending
+       </p>
+       <p class="text-2xl font-bold text-gray-900">
+        $2,350.40
+       </p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Accounts Section -->
+   <section class="mb-12" id="accounts">
+    <h2 class="text-2xl font-semibold mb-4 text-gray-800">
+     Your Accounts
+    </h2>
+    <div class="space-y-6">
+     <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center space-x-4 mb-4 md:mb-0">
+       <img alt="Checking account card with blue background and white text CHK" class="rounded" height="40" src="https://storage.googleapis.com/a1aa/image/ee3475c2-1680-4c5b-a158-b5dc5eb010f8.jpg" width="60"/>
+       <div>
+        <p class="font-semibold text-gray-900">
+         Checking Account
+        </p>
+        <p class="text-gray-500 text-sm">
+         Account No: 1234567890
+        </p>
+       </div>
+      </div>
+      <div class="text-gray-900 font-bold text-xl">
+       $5,230.50
+      </div>
+      <button class="mt-4 md:mt-0 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-600 transition" type="button">
+       View Transactions
+      </button>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center space-x-4 mb-4 md:mb-0">
+       <img alt="Savings account card with green background and white text SAV" class="rounded" height="40" src="https://storage.googleapis.com/a1aa/image/bcfc20a7-22d2-48d0-960d-1bd2a4e3de83.jpg" width="60"/>
+       <div>
+        <p class="font-semibold text-gray-900">
+         Savings Account
+        </p>
+        <p class="text-gray-500 text-sm">
+         Account No: 0987654321
+        </p>
+       </div>
+      </div>
+      <div class="text-gray-900 font-bold text-xl">
+       $7,220.25
+      </div>
+      <button class="mt-4 md:mt-0 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-600 transition" type="button">
+       View Transactions
+      </button>
+     </div>
+     <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center space-x-4 mb-4 md:mb-0">
+       <img alt="Credit card with red background and white text CRD" class="rounded" height="40" src="https://storage.googleapis.com/a1aa/image/5b8b9404-2e9d-4ba8-5293-ca421cd173ff.jpg" width="60"/>
+       <div>
+        <p class="font-semibold text-gray-900">
+         Credit Card
+        </p>
+        <p class="text-gray-500 text-sm">
+         Card No: **** **** **** 1234
+        </p>
+       </div>
+      </div>
+      <div class="text-gray-900 font-bold text-xl">
+       $1,000.00
+      </div>
+      <button class="mt-4 md:mt-0 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-600 transition" type="button">
+       View Statements
+      </button>
+     </div>
+    </div>
+   </section>
+   <!-- Transfer Section -->
+   <section class="mb-12" id="transfer">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Transfer Money
+    </h2>
+    <form action="#" class="bg-white rounded-lg shadow p-6 max-w-lg mx-auto space-y-6" method="POST" id="transferForm">
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="fromAccount">
+       From Account
+      </label>
+      <select class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="fromAccount" name="fromAccount" required="">
+       <option disabled="" selected="" value="">
+        Select account
+       </option>
+       <option value="checking">
+        Checking Account - 1234567890
+       </option>
+       <option value="savings">
+        Savings Account - 0987654321
+       </option>
+      </select>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="toAccount">
+       To Account Number
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="toAccount" name="toAccount" pattern="[0-9]{10,18}" placeholder="Enter recipient account number" required="" title="Account number should be 10 to 18 digits" type="text"/>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="amount">
+       Amount
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="amount" min="1" name="amount" placeholder="Enter amount to transfer" required="" step="0.01" type="number"/>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="transferDate">
+       Transfer Date
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="transferDate" name="transferDate" required="" type="date" value=""/>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="note">
+       Note (Optional)
+      </label>
+      <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="note" name="note" placeholder="Add a note for the transfer" rows="3"></textarea>
+     </div>
+     <button class="w-full bg-blue-900 text-white font-semibold py-3 rounded hover:bg-blue-800 transition flex items-center justify-center space-x-2" id="transferSubmitBtn" type="submit">
+      <span>Transfer Now</span>
+      <svg aria-hidden="true" class="hidden animate-spin h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+       </circle>
+       <path class="opacity-75" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" fill="currentColor">
+       </path>
+      </svg>
+     </button>
+    </form>
+   </section>
+   <!-- Payments Section -->
+   <section class="mb-12" id="payments">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Bill Payments
+    </h2>
+    <form action="#" class="bg-white rounded-lg shadow p-6 max-w-lg mx-auto space-y-6" method="POST" id="paymentForm">
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="billType">
+       Bill Type
+      </label>
+      <select class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="billType" name="billType" required="">
+       <option disabled="" selected="" value="">
+        Select bill type
+       </option>
+       <option value="electricity">
+        Electricity
+       </option>
+       <option value="water">
+        Water
+       </option>
+       <option value="internet">
+        Internet
+       </option>
+       <option value="phone">
+        Phone
+       </option>
+       <option value="creditcard">
+        Credit Card
+       </option>
+       <option value="insurance">
+        Insurance
+       </option>
+       <option value="taxes">
+        Taxes
+       </option>
+      </select>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="accountNumber">
+       Account Number
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="accountNumber" name="accountNumber" placeholder="Enter your bill account number" required="" type="text"/>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="paymentAmount">
+       Amount
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="paymentAmount" min="1" name="paymentAmount" placeholder="Enter payment amount" required="" step="0.01" type="number"/>
+     </div>
+     <div>
+      <label class="block text-gray-700 font-medium mb-2" for="paymentDate">
+       Payment Date
+      </label>
+      <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="paymentDate" name="paymentDate" required="" type="date" value=""/>
+     </div>
+     <button class="w-full bg-green-700 text-white font-semibold py-3 rounded hover:bg-green-600 transition flex items-center justify-center space-x-2" id="paymentSubmitBtn" type="submit">
+      <span>Pay Bill</span>
+      <svg aria-hidden="true" class="hidden animate-spin h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+       </circle>
+       <path class="opacity-75" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" fill="currentColor">
+       </path>
+      </svg>
+     </button>
+    </form>
+   </section>
+   <!-- Investments Section -->
+   <section class="mb-12" id="investments">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Investments Overview
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6 max-w-4xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-green-50 rounded p-4 text-center">
+       <p class="text-gray-500 font-medium">
+        Total Portfolio Value
+       </p>
+       <p class="text-3xl font-bold text-green-700">
+        $25,600.00
+       </p>
+      </div>
+      <div class="bg-blue-50 rounded p-4 text-center">
+       <p class="text-gray-500 font-medium">
+        Monthly Gains
+       </p>
+       <p class="text-3xl font-bold text-blue-700">
+        +$1,200.00
+       </p>
+      </div>
+      <div class="bg-red-50 rounded p-4 text-center">
+       <p class="text-gray-500 font-medium">
+        Monthly Losses
+       </p>
+       <p class="text-3xl font-bold text-red-700">
+        -$300.00
+       </p>
+      </div>
+     </div>
+     <table class="w-full text-left border-collapse">
+      <thead>
+       <tr class="bg-gray-100">
+        <th class="py-3 px-4 border-b border-gray-300">
+         Investment
+        </th>
+        <th class="py-3 px-4 border-b border-gray-300">
+         Type
+        </th>
+        <th class="py-3 px-4 border-b border-gray-300">
+         Amount Invested
+        </th>
+        <th class="py-3 px-4 border-b border-gray-300">
+         Current Value
+        </th>
+        <th class="py-3 px-4 border-b border-gray-300">
+         Gain/Loss
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="hover:bg-gray-50">
+        <td class="py-3 px-4 border-b border-gray-200">
+         ABC Tech Stocks
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         Stocks
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $10,000.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $12,500.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200 text-green-600 font-semibold">
+         +$2,500.00
+        </td>
+       </tr>
+       <tr class="hover:bg-gray-50 bg-gray-50">
+        <td class="py-3 px-4 border-b border-gray-200">
+         Government Bonds
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         Bonds
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $8,000.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $8,100.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200 text-green-600 font-semibold">
+         +$100.00
+        </td>
+       </tr>
+       <tr class="hover:bg-gray-50">
+        <td class="py-3 px-4 border-b border-gray-200">
+         Real Estate Fund
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         Mutual Fund
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $7,000.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200">
+         $5,000.00
+        </td>
+        <td class="py-3 px-4 border-b border-gray-200 text-red-600 font-semibold">
+         -$2,000.00
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <!-- Loans Section -->
+   <section class="mb-12" id="loans">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Your Loans
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6 max-w-4xl mx-auto space-y-6">
+     <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b border-gray-200 pb-4">
+      <div>
+       <p class="font-semibold text-gray-900">
+        Home Loan
+       </p>
+       <p class="text-gray-500 text-sm">
+        Loan No: HL-20230401
+       </p>
+      </div>
+      <div class="text-gray-900 font-bold text-lg md:text-xl">
+       $150,000.00
+      </div>
+      <div class="text-gray-600 text-sm md:text-base">
+       Remaining Term: 15 years
+      </div>
+      <button class="mt-3 md:mt-0 bg-red-700 text-white px-4 py-2 rounded hover:bg-red-600 transition" type="button">
+       View Details
+      </button>
+     </div>
+     <div class="flex flex-col md:flex-row md:justify-between md:items-center border-b border-gray-200 pb-4">
+      <div>
+       <p class="font-semibold text-gray-900">
+        Car Loan
+       </p>
+       <p class="text-gray-500 text-sm">
+        Loan No: CL-20230615
+       </p>
+      </div>
+      <div class="text-gray-900 font-bold text-lg md:text-xl">
+       $20,000.00
+      </div>
+      <div class="text-gray-600 text-sm md:text-base">
+       Remaining Term: 3 years
+      </div>
+      <button class="mt-3 md:mt-0 bg-red-700 text-white px-4 py-2 rounded hover:bg-red-600 transition" type="button">
+       View Details
+      </button>
+     </div>
+     <div class="flex flex-col md:flex-row md:justify-between md:items-center">
+      <div>
+       <p class="font-semibold text-gray-900">
+        Personal Loan
+       </p>
+       <p class="text-gray-500 text-sm">
+        Loan No: PL-20230110
+       </p>
+      </div>
+      <div class="text-gray-900 font-bold text-lg md:text-xl">
+       $5,000.00
+      </div>
+      <div class="text-gray-600 text-sm md:text-base">
+       Remaining Term: 1 year
+      </div>
+      <button class="mt-3 md:mt-0 bg-red-700 text-white px-4 py-2 rounded hover:bg-red-600 transition" type="button">
+       View Details
+      </button>
+     </div>
+    </div>
+   </section>
+   <!-- KYC Section -->
+   <section class="mb-12 max-w-3xl mx-auto" id="kyc">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center space-x-3">
+     <i class="fas fa-id-card text-blue-700"></i>
+     <span>KYC Verification</span>
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6">
+     <form action="#" class="space-y-6" id="kycForm" method="POST" enctype="multipart/form-data">
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="fullNameKYC">
+        Full Name
+       </label>
+       <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="fullNameKYC" name="fullNameKYC" required="" type="text" placeholder="Enter your full name"/>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="dobKYC">
+        Date of Birth
+       </label>
+       <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="dobKYC" name="dobKYC" required="" type="date"/>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="addressKYC">
+        Address
+       </label>
+       <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="addressKYC" name="addressKYC" required="" rows="3" placeholder="Enter your full address"></textarea>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="idType">
+        ID Document Type
+       </label>
+       <select class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="idType" name="idType" required="">
+        <option disabled="" selected="" value="">
+         Select ID type
+        </option>
+        <option value="passport">
+         Passport
+        </option>
+        <option value="driver_license">
+         Driver's License
+        </option>
+        <option value="national_id">
+         National ID Card
+        </option>
+       </select>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="idNumber">
+        ID Number
+       </label>
+       <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="idNumber" name="idNumber" required="" type="text" placeholder="Enter your ID number"/>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="idFront">
+        Upload ID Front Image
+       </label>
+       <input accept="image/*" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="idFront" name="idFront" required="" type="file"/>
+      </div>
+      <div>
+       <label class="block text-gray-700 font-medium mb-2" for="idBack">
+        Upload ID Back Image
+       </label>
+       <input accept="image/*" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="idBack" name="idBack" required="" type="file"/>
+      </div>
+      <button class="w-full bg-indigo-700 text-white font-semibold py-3 rounded hover:bg-indigo-600 transition flex items-center justify-center space-x-2" id="kycSubmitBtn" type="submit">
+       <span>Submit KYC</span>
+       <svg aria-hidden="true" class="hidden animate-spin h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+        </circle>
+        <path class="opacity-75" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" fill="currentColor">
+        </path>
+       </svg>
+      </button>
+     </form>
+    </div>
+   </section>
+   <!-- QR Scanner Section -->
+   <section class="mb-12 max-w-3xl mx-auto" id="qrscanner">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center space-x-3">
+     <i class="fas fa-qrcode text-blue-700"></i>
+     <span>QR Code Scanner</span>
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6">
+     <p class="mb-4 text-gray-700">
+      Use your device camera to scan QR codes for payments or transfers.
+     </p>
+     <div id="qr-reader" class="w-full" style="min-height:300px;"></div>
+     <div class="mt-4">
+      <label for="qr-result" class="block text-gray-700 font-medium mb-2">Scanned Result</label>
+      <textarea readonly="" class="w-full border border-gray-300 rounded px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" id="qr-result" rows="4" placeholder="Scanned QR code content will appear here..."></textarea>
+     </div>
+     <button class="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-500 transition" id="stopScanBtn" type="button" disabled="">
+      Stop Scanning
+     </button>
+    </div>
+   </section>
+   <!-- Profile Section -->
+   <section class="mb-12 max-w-3xl mx-auto" id="profile">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Your Profile
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row md:space-x-8">
+     <div class="flex-shrink-0 mb-6 md:mb-0">
+       <img alt="Profile photo of a middle-aged man with short brown hair and glasses, smiling" class="rounded-full w-36 h-36 object-cover" height="150" src="https://storage.googleapis.com/a1aa/image/1cb51d14-4d90-4789-8c20-df505ff15e40.jpg" width="150"/> 
+      <button class="mt-4 w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-600 transition" type="button" id="changePhotoBtn">
+       Change Photo
+      </button>
+      <input accept="image/*" class="hidden" id="photoInput" type="file"/>
+     </div>
+     <div class="flex-grow">
+      <form action="#" class="space-y-6" method="POST" id="profileForm">
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="fullName">
+         Full Name
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="fullName" name="fullName" required="" type="text" value="John Doe"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="email">
+         Email Address
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="email" name="email" required="" type="email" value="john.doe@example.com"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="phone">
+         Phone Number
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="phone" name="phone" pattern="^\+?[0-9\s\-]{7,15}$" required="" title="Enter a valid phone number" type="tel" value="+1 555-123-4567"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="address">
+         Address
+        </label>
+        <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="address" name="address" required="" rows="3">123 Main Street, Springfield, USA</textarea>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="dob">
+         Date of Birth
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="dob" name="dob" required="" type="date" value="1985-06-15"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="password">
+         Change Password
+        </label>
+        <input autocomplete="new-password" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="password" name="password" placeholder="Leave blank to keep current password" type="password"/>
+       </div>
+       <button class="bg-blue-900 text-white font-semibold py-3 rounded w-full hover:bg-blue-800 transition" type="submit">
+        Update Profile
+       </button>
+      </form>
+     </div>
+    </div>
+   </section>
+   <!-- Support Section -->
+   <section class="mb-12 max-w-3xl mx-auto" id="support">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+     Customer Support
+    </h2>
+    <div class="bg-white rounded-lg shadow p-6 space-y-6">
+     <div class="flex items-center space-x-4">
+      <div class="bg-blue-100 text-blue-700 p-3 rounded-full">
+       <i class="fas fa-phone fa-lg">
+       </i>
+      </div>
+      <div>
+       <p class="font-semibold text-gray-900">
+        Call Us
+       </p>
+       <p class="text-gray-600">
+        9661323147
+       </p>
+      </div>
+     </div>
+     <div class="flex items-center space-x-4">
+      <div class="bg-green-100 text-green-700 p-3 rounded-full">
+       <i class="fas fa-envelope fa-lg">
+       </i>
+      </div>
+      <div>
+       <p class="font-semibold text-gray-900">
+        Email Support
+       </p>
+       <p class="text-gray-600">
+    shivamkaship3@gmail.com
+       </p>
+      </div>
+     </div>
+     <div>
+      <form action="#" class="space-y-4" id="supportForm" method="POST">
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="supportName">
+         Your Name
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="supportName" name="supportName" required="" type="text"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="supportEmail">
+         Your Email
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" id="supportEmail" name="supportEmail" required="" type="email"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-2" for="supportMessage">
+         Message
+        </label>
+        <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="supportMessage" name="supportMessage" required="" rows="4"></textarea>
+       </div>
+       <button class="w-full bg-blue-900 text-white font-semibold py-3 rounded hover:bg-blue-800 transition" type="submit">
+        Send Message
+       </button>
+      </form>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="bg-blue-900 text-white py-6 mt-auto">
+   <div class="container mx-auto px-4 text-center text-sm">
+    © 2024 Secure Bank. All rights reserved.
+   </div>
+  </footer>
+  <script>
+   // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Change profile photo
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    const photoInput = document.getElementById('photoInput');
+    const profileImage = changePhotoBtn.previousElementSibling;
+
+    changePhotoBtn.addEventListener('click', () => {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          profileImage.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Set default date inputs to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('transferDate').value = today;
+    document.getElementById('paymentDate').value = today;
+    document.getElementById('dobKYC').value = today;
+
+    // Helper function to toggle button loading state
+    function setLoading(button, isLoading) {
+      const spinner = button.querySelector('svg');
+      const textSpan = button.querySelector('span');
+      if (isLoading) {
+        spinner.classList.remove('hidden');
+        textSpan.classList.add('opacity-70');
+        button.disabled = true;
+      } else {
+        spinner.classList.add('hidden');
+        textSpan.classList.remove('opacity-70');
+        button.disabled = false;
+      }
+    }
+
+    // Transfer form submission with transition
+    document.getElementById('transferForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('transferSubmitBtn');
+      setLoading(submitBtn, true);
+
+      // Simulate processing delay with transition
+      setTimeout(() => {
+        alert('Transfer request submitted successfully!');
+        this.reset();
+        this.querySelector('#transferDate').value = today;
+        setLoading(submitBtn, false);
+      }, 2000);
+    });
+
+    // Payment form submission with transition
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('paymentSubmitBtn');
+      setLoading(submitBtn, true);
+
+      // Simulate processing delay with transition
+      setTimeout(() => {
+        alert('Bill payment submitted successfully!');
+        this.reset();
+        this.querySelector('#paymentDate').value = today;
+        setLoading(submitBtn, false);
+      }, 2000);
+    });
+
+    // Profile form submission with transition
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = this.querySelector('button[type="submit"]');
+      setLoading(submitBtn, true);
+
+      setTimeout(() => {
+        alert('Profile updated successfully!');
+        setLoading(submitBtn, false);
+      }, 1500);
+    });
+
+    // Support form submission with transition
+    document.getElementById('supportForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = this.querySelector('button[type="submit"]');
+      setLoading(submitBtn, true);
+
+      setTimeout(() => {
+        alert('Support message sent! We will get back to you soon.');
+        this.reset();
+        setLoading(submitBtn, false);
+      }, 1500);
+    });
+
+    // KYC form submission with transition
+    document.getElementById('kycForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('kycSubmitBtn');
+      setLoading(submitBtn, true);
+
+      // Simulate processing delay with transition
+      setTimeout(() => {
+        alert('KYC submitted successfully! We will review your documents shortly.');
+        this.reset();
+        document.getElementById('dobKYC').value = today;
+        setLoading(submitBtn, false);
+      }, 2500);
+    });
+
+    // QR Code Scanner Setup
+    let html5QrcodeScanner;
+    const qrResult = document.getElementById('qr-result');
+    const stopScanBtn = document.getElementById('stopScanBtn');
+
+    function onScanSuccess(decodedText, decodedResult) {
+      // Handle the scanned code as you like, for demo just show in textarea
+      qrResult.value = decodedText;
+      // Optionally stop scanning after first successful scan
+      if (html5QrcodeScanner) {
+        html5QrcodeScanner.stop().then(() => {
+          stopScanBtn.disabled = true;
+        }).catch((err) => {
+          console.error('Failed to stop scanning.', err);
+        });
+      }
+    }
+
+    function onScanFailure(error) {
+      // console.warn(`QR scan error: ${error}`);
+      // No action needed on scan failure for now
+    }
+
+    function startScanner() {
+      if (!html5QrcodeScanner) {
+        html5QrcodeScanner = new Html5Qrcode("qr-reader");
+      }
+      html5QrcodeScanner.start(
+        { facingMode: "environment" },
+        {
+          fps: 10,
+          qrbox: 250
+        },
+        onScanSuccess,
+        onScanFailure
+      ).then(() => {
+        stopScanBtn.disabled = false;
+      }).catch((err) => {
+        alert("Unable to start QR scanner: " + err);
+      });
+    }
+
+    stopScanBtn.addEventListener('click', () => {
+      if (html5QrcodeScanner) {
+        html5QrcodeScanner.stop().then(() => {
+          stopScanBtn.disabled = true;
+          qrResult.value = "";
+        }).catch((err) => {
+          alert("Failed to stop scanner: " + err);
+        });
+      }
+    });
+
+    // Start scanner when QR Scanner section is in view or on page load
+    // For simplicity, start on page load
+    window.addEventListener('load', () => {
+      startScanner();
+    });
+  </script>
+ </body>
+</html>
